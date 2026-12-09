@@ -90,7 +90,7 @@ class _TransactionFormViewState extends State<TransactionFormView> {
       Get.snackbar(
         'Berhasil',
         'Transaksi berhasil diperbarui.',
-        snackPosition: SnackPosition.BOTTOM,
+        snackPosition: SnackPosition.TOP,
         margin: const EdgeInsets.all(16),
       );
     } else {
@@ -106,7 +106,7 @@ class _TransactionFormViewState extends State<TransactionFormView> {
       Get.snackbar(
         'Berhasil',
         'Transaksi baru berhasil disimpan.',
-        snackPosition: SnackPosition.BOTTOM,
+        snackPosition: SnackPosition.TOP,
         margin: const EdgeInsets.all(16),
       );
     }

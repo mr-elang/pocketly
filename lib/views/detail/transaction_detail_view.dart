@@ -29,7 +29,7 @@ class TransactionDetailView extends GetView<TransactionController> {
               Get.snackbar(
                 'Terhapus',
                 'Transaksi berhasil dihapus.',
-                snackPosition: SnackPosition.BOTTOM,
+                snackPosition: SnackPosition.TOP,
                 margin: const EdgeInsets.all(16),
               );
             },

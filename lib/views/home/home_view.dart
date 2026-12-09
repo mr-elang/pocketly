@@ -78,7 +78,8 @@ class HomeView extends GetView<TransactionController> {
                 const SizedBox(width: 8),
                 _FilterChipItem(
                   label: 'Pengeluaran',
-                  selected: controller.selectedFilter.value ==
+                  selected:
+                      controller.selectedFilter.value ==
                       TransactionType.expense,
                   onSelected: () =>
                       controller.setFilter(TransactionType.expense),
@@ -93,15 +94,14 @@ class HomeView extends GetView<TransactionController> {
               children: [
                 Text(
                   'Riwayat Transaksi',
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
+                  style: Theme.of(context).textTheme.titleMedium
+                      ?.copyWith(fontWeight: FontWeight.w700),
                 ),
                 Text(
                   '${items.length} data',
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      ),
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
                 ),
               ],
             ),
@@ -114,10 +114,7 @@ class HomeView extends GetView<TransactionController> {
               ...items.map(
                 (tx) => TransactionTile(
                   transaction: tx,
-                  onTap: () => Get.toNamed(
-                    AppRoutes.detail,
-                    arguments: tx.id,
-                  ),
+                  onTap: () => Get.toNamed(AppRoutes.detail, arguments: tx.id),
                 ),
               ),
           ],
@@ -145,9 +142,7 @@ class _FilterChipItem extends StatelessWidget {
       selected: selected,
       onSelected: (_) => onSelected(),
       showCheckmark: false,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(10),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
     );
   }
 }
@@ -174,17 +169,16 @@ class _EmptyState extends StatelessWidget {
                 ? 'Tidak ada transaksi pada filter ini'
                 : 'Belum ada transaksi',
             textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.w600,
-                ),
+            style: Theme.of(context).textTheme.titleSmall
+                ?.copyWith(fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 4),
           Text(
             'Tekan tombol + di kanan bawah untuk mencatat transaksi baru.',
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
-                ),
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
           ),
         ],
       ),
